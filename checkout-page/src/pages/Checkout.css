@@ -1,0 +1,368 @@
+.checkout-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.checkout-header {
+  background: rgba(0, 0, 0, 0.1);
+  color: white;
+  padding: 30px;
+  text-align: center;
+}
+
+.checkout-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.checkout-body {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.checkout-loading,
+.checkout-error {
+  color: white;
+  font-size: 18px;
+  text-align: center;
+}
+
+.order-summary {
+  background: white;
+  border-radius: 8px;
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  margin-bottom: 30px;
+}
+
+.order-summary h2 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.order-info {
+  border-top: 1px solid #eee;
+  padding-top: 20px;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+.info-row span:first-child {
+  color: #666;
+  font-weight: 500;
+}
+
+.info-row span:last-child {
+  color: #333;
+  font-weight: 600;
+}
+
+.order-summary [data-testid="order-amount"] {
+  font-size: 18px;
+  color: #667eea;
+}
+
+.payment-methods {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 30px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.payment-methods h3 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+
+.method-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.method-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  border: 2px solid #eee;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+}
+
+.method-button:hover {
+  border-color: #667eea;
+  background: #f9f9f9;
+  transform: translateY(-2px);
+}
+
+.method-icon {
+  font-size: 40px;
+  margin-bottom: 10px;
+}
+
+.payment-form {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 30px;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.payment-form h3 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 18px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.payment-form input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: border-color 0.3s;
+}
+
+.payment-form input:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.payment-form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 10px;
+}
+
+.payment-form button[type="submit"]:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.payment-form button[type="submit"]:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.back-button {
+  width: 100%;
+  padding: 12px;
+  background: white;
+  color: #667eea;
+  border: 2px solid #667eea;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.back-button:hover {
+  background: #f9f9f9;
+}
+
+.payment-state {
+  background: white;
+  border-radius: 8px;
+  padding: 40px 30px;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.processing-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #667eea;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+[data-testid="processing-message"] {
+  color: #666;
+  font-size: 16px;
+}
+
+.success-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.success-state h2 {
+  color: #28a745;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.success-icon {
+  font-size: 60px;
+  color: #28a745;
+  margin-bottom: 20px;
+}
+
+.result-info {
+  width: 100%;
+  text-align: left;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f0f0f0;
+  border-radius: 4px;
+}
+
+.result-info div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.result-info div span {
+  display: block;
+}
+
+.result-info div span:first-child {
+  color: #666;
+}
+
+.result-info div span:last-child {
+  color: #333;
+  font-weight: 600;
+  font-family: monospace;
+}
+
+[data-testid="success-message"] {
+  color: #28a745;
+  font-size: 14px;
+  display: block;
+}
+
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.error-state h2 {
+  color: #dc3545;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.error-icon {
+  font-size: 60px;
+  color: #dc3545;
+  margin-bottom: 20px;
+}
+
+[data-testid="error-message"] {
+  color: #dc3545;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.action-button {
+  padding: 12px 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+@media (max-width: 768px) {
+  .checkout-body {
+    padding: 20px;
+  }
+
+  .order-summary,
+  .payment-methods,
+  .payment-form,
+  .payment-state {
+    padding: 20px 15px;
+  }
+
+  .method-buttons {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .method-button {
+    padding: 20px;
+  }
+
+  .method-icon {
+    font-size: 32px;
+  }
+}
